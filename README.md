@@ -1,5 +1,10 @@
 # Draft§erve
 
+> [!IMPORTANT]
+> **Beta.** Draft§erve is in beta and is in active development. Features, settings and file formats can
+> change between versions. Please report problems in the
+> [Issues](https://github.com/jeroldan/draftserve/issues) tab.
+
 Draft§erve is a private spelling, grammar and punctuation checker for Firefox and Chrome, by Atømiq.
 
 Privacy comes first: Draft§erve sends your text only to an AI server that you choose, for example a server on
