@@ -1,0 +1,1661 @@
+{
+	"version": 1,
+	"about": "Draft§erve's Grammar Checker rules (markdown/archive/46-grammar-checker-rules-and-moby-plan.md). Data only: patterns, word lists, messages, and the names of built-in fix actions. In a pattern, a word list's name in square brackets, such as [Nouns], stands for its words joined with |; any other [...] is an ordinary regular expression. A fix is { \"replace\": text } (keeps the matched word's first capital), { \"text\": text } (exactly as written), or { \"action\": name } with one of: add-s, drop-s (needs \"list\"), past-form, past-participle, a-or-an, uppercase, capital-first. A rule of kind \"word\" names one of the built-in word checks instead (subject-verb-number, bare-participle, reflexive-agreement, determiner-noun-number), which read the sentence as tagged words with the Moby word list (moby-words.txt); their words are in \"agreement\". Where a word check and a regular expression flag the same words, the word check's finding is kept. Each rule's \"studyRules\" holds the row numbers of the linked rules in test-lab/english-studies/grammar-rules.md (plan 55); the Grammar Checker does not use it to check text.",
+	"lists": {
+		"Nouns": [
+			"house",
+			"home",
+			"car",
+			"cars",
+			"dog",
+			"dogs",
+			"cat",
+			"cats",
+			"kids",
+			"children",
+			"family",
+			"friend",
+			"friends",
+			"name",
+			"names",
+			"job",
+			"jobs",
+			"work",
+			"office",
+			"school",
+			"book",
+			"books",
+			"phone",
+			"phones",
+			"lunch",
+			"lunches",
+			"dinner",
+			"door",
+			"doors",
+			"fence",
+			"yard",
+			"garden",
+			"room",
+			"rooms",
+			"tail",
+			"leaves",
+			"own",
+			"rules",
+			"color",
+			"size",
+			"price",
+			"jacket",
+			"coat",
+			"shirt",
+			"shoes",
+			"hat",
+			"help",
+			"report",
+			"reports",
+			"homework",
+			"hands",
+			"hand",
+			"head",
+			"eyes",
+			"face",
+			"keys",
+			"mother",
+			"father",
+			"brother",
+			"sister",
+			"parents",
+			"wife",
+			"husband",
+			"son",
+			"daughter",
+			"team",
+			"company",
+			"plan",
+			"plans",
+			"idea",
+			"ideas",
+			"money",
+			"life",
+			"email",
+			"letter"
+		],
+		"Plural nouns": [
+			"tickets",
+			"dogs",
+			"cats",
+			"cars",
+			"books",
+			"kids",
+			"friends",
+			"days",
+			"weeks",
+			"years",
+			"hours",
+			"minutes",
+			"people",
+			"children",
+			"boxes",
+			"apples",
+			"students",
+			"teachers",
+			"neighbors",
+			"parents",
+			"brothers",
+			"sisters",
+			"workers",
+			"players",
+			"birds",
+			"keys",
+			"names",
+			"cookies",
+			"trees"
+		],
+		"Plural nouns except people": [
+			"tickets",
+			"dogs",
+			"cats",
+			"cars",
+			"books",
+			"kids",
+			"friends",
+			"days",
+			"weeks",
+			"years",
+			"hours",
+			"minutes",
+			"children",
+			"boxes",
+			"apples",
+			"students",
+			"teachers",
+			"neighbors",
+			"parents",
+			"brothers",
+			"sisters",
+			"workers",
+			"players",
+			"birds",
+			"keys",
+			"names",
+			"cookies",
+			"trees"
+		],
+		"Verbs": [
+			"walk",
+			"talk",
+			"work",
+			"live",
+			"like",
+			"want",
+			"need",
+			"know",
+			"think",
+			"make",
+			"take",
+			"say",
+			"see",
+			"come",
+			"look",
+			"play",
+			"help",
+			"call",
+			"ask",
+			"run",
+			"bark",
+			"eat",
+			"drink",
+			"drive",
+			"read",
+			"write",
+			"sing",
+			"sleep",
+			"love",
+			"hate",
+			"mean",
+			"seem",
+			"feel",
+			"keep",
+			"leave",
+			"bring",
+			"buy",
+			"sell",
+			"fix",
+			"watch",
+			"finish",
+			"teach",
+			"try",
+			"study",
+			"cook",
+			"clean",
+			"start",
+			"stop",
+			"open",
+			"close",
+			"wash",
+			"go",
+			"do"
+		],
+		"Verbs with -s": {
+			"from": "Verbs",
+			"form": "add-s"
+		},
+		"Verbs needing a past participle": {
+			"verbTable": "past-participle"
+		},
+		"Verbs needing a past form": {
+			"verbTable": "past-form"
+		},
+		"Comparatives": [
+			"taller",
+			"shorter",
+			"bigger",
+			"smaller",
+			"older",
+			"younger",
+			"longer",
+			"faster",
+			"slower",
+			"better",
+			"worse",
+			"higher",
+			"lower",
+			"easier",
+			"harder",
+			"cheaper",
+			"stronger",
+			"weaker",
+			"greater",
+			"nicer",
+			"smarter",
+			"happier",
+			"richer",
+			"poorer",
+			"warmer",
+			"colder",
+			"hotter",
+			"cooler",
+			"closer",
+			"farther",
+			"further",
+			"wider",
+			"heavier",
+			"lighter"
+		],
+		"Words after \"too\"": [
+			"hot",
+			"cold",
+			"early",
+			"late",
+			"much",
+			"many",
+			"big",
+			"small",
+			"long",
+			"short",
+			"hard",
+			"easy",
+			"fast",
+			"slow",
+			"tired",
+			"old",
+			"young",
+			"far",
+			"few",
+			"little",
+			"loud",
+			"expensive"
+		],
+		"Words after \"you're\"": [
+			"welcome",
+			"right(?! (?:hand|arm|leg|side|foot|eye|ear|to)\\b)",
+			"going",
+			"coming",
+			"ready",
+			"wrong",
+			"sure",
+			"late",
+			"not",
+			"doing",
+			"getting",
+			"looking",
+			"kidding",
+			"done"
+		],
+		"Words after \"it's\"": [
+			"going",
+			"been",
+			"too",
+			"ready",
+			"not",
+			"very",
+			"so",
+			"raining",
+			"snowing",
+			"getting",
+			"late",
+			"early",
+			"true",
+			"over",
+			"okay",
+			"time",
+			"important",
+			"hard",
+			"easy"
+		],
+		"Words after \"they're\"": [
+			"going",
+			"coming",
+			"trying",
+			"doing",
+			"leaving",
+			"getting",
+			"working",
+			"looking",
+			"not",
+			"late",
+			"ready",
+			"right",
+			"wrong",
+			"here"
+		],
+		"Verbs that take \"me\"": [
+			"drove",
+			"gave",
+			"told",
+			"called",
+			"saw",
+			"helped",
+			"invited",
+			"asked",
+			"showed",
+			"sent",
+			"thanked",
+			"took",
+			"met"
+		],
+		"Months": [
+			"january",
+			"february",
+			"april",
+			"june",
+			"july",
+			"september",
+			"october",
+			"november",
+			"december"
+		],
+		"Days": [
+			"monday",
+			"tuesday",
+			"wednesday",
+			"thursday",
+			"friday",
+			"saturday",
+			"sunday"
+		],
+		"Languages": [
+			"english",
+			"french",
+			"german",
+			"spanish",
+			"italian",
+			"russian",
+			"chinese",
+			"japanese",
+			"korean",
+			"arabic",
+			"portuguese",
+			"dutch",
+			"greek"
+		],
+		"Places": [
+			"america",
+			"canada",
+			"mexico",
+			"france",
+			"germany",
+			"spain",
+			"italy",
+			"england",
+			"europe",
+			"asia",
+			"africa",
+			"china",
+			"japan",
+			"india",
+			"london",
+			"paris",
+			"rome",
+			"tokyo",
+			"berlin",
+			"madrid",
+			"boston",
+			"chicago",
+			"denver",
+			"seattle",
+			"dallas",
+			"houston",
+			"miami",
+			"atlanta",
+			"detroit",
+			"california",
+			"texas",
+			"florida",
+			"ohio"
+		]
+	},
+	"verbs": {
+		"irregular": [
+			[
+				"go",
+				"went",
+				"gone"
+			],
+			[
+				"see",
+				"saw",
+				"seen"
+			],
+			[
+				"do",
+				"did",
+				"done"
+			],
+			[
+				"write",
+				"wrote",
+				"written"
+			],
+			[
+				"drive",
+				"drove",
+				"driven"
+			],
+			[
+				"eat",
+				"ate",
+				"eaten"
+			],
+			[
+				"take",
+				"took",
+				"taken"
+			],
+			[
+				"give",
+				"gave",
+				"given"
+			],
+			[
+				"break",
+				"broke",
+				"broken"
+			],
+			[
+				"speak",
+				"spoke",
+				"spoken"
+			],
+			[
+				"choose",
+				"chose",
+				"chosen"
+			],
+			[
+				"fall",
+				"fell",
+				"fallen"
+			],
+			[
+				"forget",
+				"forgot",
+				"forgotten"
+			],
+			[
+				"ride",
+				"rode",
+				"ridden"
+			],
+			[
+				"rise",
+				"rose",
+				"risen"
+			],
+			[
+				"steal",
+				"stole",
+				"stolen"
+			],
+			[
+				"throw",
+				"threw",
+				"thrown"
+			],
+			[
+				"know",
+				"knew",
+				"known"
+			],
+			[
+				"grow",
+				"grew",
+				"grown"
+			],
+			[
+				"fly",
+				"flew",
+				"flown"
+			],
+			[
+				"swim",
+				"swam",
+				"swum"
+			],
+			[
+				"sing",
+				"sang",
+				"sung"
+			],
+			[
+				"drink",
+				"drank",
+				"drunk"
+			],
+			[
+				"begin",
+				"began",
+				"begun"
+			],
+			[
+				"ring",
+				"rang",
+				"rung"
+			],
+			[
+				"run",
+				"ran",
+				"run"
+			],
+			[
+				"come",
+				"came",
+				"come"
+			],
+			[
+				"bring",
+				"brought",
+				"brought"
+			],
+			[
+				"buy",
+				"bought",
+				"bought"
+			],
+			[
+				"think",
+				"thought",
+				"thought"
+			],
+			[
+				"catch",
+				"caught",
+				"caught"
+			],
+			[
+				"teach",
+				"taught",
+				"taught"
+			]
+		],
+		"extra": {
+			"brung": {
+				"past": "brought",
+				"participle": "brought"
+			}
+		},
+		"regular": [
+			"arrive",
+			"finish",
+			"decide",
+			"happen",
+			"agree",
+			"believe",
+			"receive",
+			"remember",
+			"explain",
+			"listen"
+		]
+	},
+	"sounds": {
+		"consonant": "^(?:uni(?!n|m)|use|usu|ut[ei]|one\\b|once|eu|ewe|ubi)",
+		"vowel": "^(?:hour|honest|honou?r|heir)"
+	},
+	"agreement": {
+		"irregularPlurals": [
+			[
+				"child",
+				"children"
+			],
+			[
+				"man",
+				"men"
+			],
+			[
+				"woman",
+				"women"
+			],
+			[
+				"person",
+				"people"
+			],
+			[
+				"mouse",
+				"mice"
+			],
+			[
+				"louse",
+				"lice"
+			],
+			[
+				"goose",
+				"geese"
+			],
+			[
+				"foot",
+				"feet"
+			],
+			[
+				"tooth",
+				"teeth"
+			],
+			[
+				"ox",
+				"oxen"
+			],
+			[
+				"criterion",
+				"criteria"
+			],
+			[
+				"phenomenon",
+				"phenomena"
+			],
+			[
+				"analysis",
+				"analyses"
+			],
+			[
+				"axis",
+				"axes"
+			],
+			[
+				"crisis",
+				"crises"
+			],
+			[
+				"diagnosis",
+				"diagnoses"
+			],
+			[
+				"ellipsis",
+				"ellipses"
+			],
+			[
+				"hypothesis",
+				"hypotheses"
+			],
+			[
+				"oasis",
+				"oases"
+			],
+			[
+				"parenthesis",
+				"parentheses"
+			],
+			[
+				"synopsis",
+				"synopses"
+			],
+			[
+				"synthesis",
+				"syntheses"
+			],
+			[
+				"thesis",
+				"theses"
+			],
+			[
+				"cactus",
+				"cacti"
+			],
+			[
+				"fungus",
+				"fungi"
+			],
+			[
+				"nucleus",
+				"nuclei"
+			],
+			[
+				"radius",
+				"radii"
+			],
+			[
+				"stimulus",
+				"stimuli"
+			],
+			[
+				"syllabus",
+				"syllabi"
+			],
+			[
+				"alumnus",
+				"alumni"
+			],
+			[
+				"bacterium",
+				"bacteria"
+			],
+			[
+				"curriculum",
+				"curricula"
+			],
+			[
+				"memorandum",
+				"memoranda"
+			],
+			[
+				"appendix",
+				"appendices"
+			],
+			[
+				"matrix",
+				"matrices"
+			],
+			[
+				"vertex",
+				"vertices"
+			],
+			[
+				"calf",
+				"calves"
+			],
+			[
+				"elf",
+				"elves"
+			],
+			[
+				"half",
+				"halves"
+			],
+			[
+				"knife",
+				"knives"
+			],
+			[
+				"leaf",
+				"leaves"
+			],
+			[
+				"life",
+				"lives"
+			],
+			[
+				"loaf",
+				"loaves"
+			],
+			[
+				"scarf",
+				"scarves"
+			],
+			[
+				"self",
+				"selves"
+			],
+			[
+				"shelf",
+				"shelves"
+			],
+			[
+				"thief",
+				"thieves"
+			],
+			[
+				"wife",
+				"wives"
+			],
+			[
+				"wolf",
+				"wolves"
+			],
+			[
+				"hero",
+				"heroes"
+			],
+			[
+				"potato",
+				"potatoes"
+			],
+			[
+				"tomato",
+				"tomatoes"
+			],
+			[
+				"echo",
+				"echoes"
+			],
+			[
+				"veto",
+				"vetoes"
+			],
+			[
+				"torpedo",
+				"torpedoes"
+			],
+			[
+				"quiz",
+				"quizzes"
+			]
+		],
+		"uncountable": [
+			"advice",
+			"baggage",
+			"bread",
+			"clothing",
+			"equipment",
+			"evidence",
+			"furniture",
+			"garbage",
+			"homework",
+			"information",
+			"jewelry",
+			"knowledge",
+			"luggage",
+			"machinery",
+			"milk",
+			"mud",
+			"music",
+			"news",
+			"research",
+			"rice",
+			"software",
+			"traffic",
+			"trash",
+			"weather",
+			"wildlife"
+		],
+		"eitherNumber": [
+			"aircraft",
+			"barracks",
+			"couple",
+			"crew",
+			"crossroads",
+			"data",
+			"deer",
+			"fish",
+			"following",
+			"headquarters",
+			"means",
+			"media",
+			"moose",
+			"offspring",
+			"salmon",
+			"series",
+			"sheep",
+			"shrimp",
+			"species",
+			"staff",
+			"swine",
+			"trout"
+		],
+		"singular": [
+			"anybody",
+			"anyone",
+			"anything",
+			"another",
+			"each",
+			"either",
+			"everybody",
+			"everyone",
+			"everything",
+			"much",
+			"neither",
+			"nobody",
+			"nothing",
+			"one",
+			"somebody",
+			"someone",
+			"something"
+		],
+		"plural": [
+			"both",
+			"cattle",
+			"few",
+			"many",
+			"others",
+			"police",
+			"several"
+		],
+		"numberFromOf": [
+			"all",
+			"any",
+			"half",
+			"lot",
+			"lots",
+			"most",
+			"none",
+			"plenty",
+			"rest",
+			"some"
+		],
+		"pastTime": [
+			"ago",
+			"earlier",
+			"formerly",
+			"last",
+			"previously",
+			"yesterday"
+		]
+	},
+	"rules": [
+		{
+			"id": "their-for-theyre",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\b(?:their|there)\\b(?=\\s+(?:[Words after \"they're\"])\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "they're"
+			},
+			"message": "Use \"they're\" (they are).",
+			"on": true
+		},
+		{
+			"id": "their-for-there",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\btheir\\b(?=\\s+(?:is|are|was|were|on|in|at|by|with|from)\\b|\\s*[.,!?]|\\s*$)",
+			"flags": "gi",
+			"fix": {
+				"replace": "there"
+			},
+			"message": "Use \"there\" (a place, or \"there is\").",
+			"on": true
+		},
+		{
+			"id": "there-for-their",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\bthere\\b(?=(?:\\s+(?:[Nouns])\\b))",
+			"flags": "gi",
+			"fix": {
+				"replace": "their"
+			},
+			"message": "Use \"their\" (belonging to them).",
+			"on": true
+		},
+		{
+			"id": "theyre-for-their",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\bthey['’]re\\b(?=(?:\\s+(?:[Nouns])\\b))",
+			"flags": "gi",
+			"fix": {
+				"replace": "their"
+			},
+			"message": "Use \"their\" (belonging to them).",
+			"on": true
+		},
+		{
+			"id": "theyre-for-there",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\bthey['’]re\\b(?=\\s+(?:is|was|were)\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "there"
+			},
+			"message": "Use \"there\".",
+			"on": true
+		},
+		{
+			"id": "its-for-its-contraction",
+			"group": "Confused words",
+			"studyRules": [22, 55],
+			"kind": "pattern",
+			"pattern": "\\bits\\b(?=\\s+(?:[Words after \"it's\"])\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "it's"
+			},
+			"message": "Use \"it's\" (it is, or it has).",
+			"on": true
+		},
+		{
+			"id": "its-contraction-for-its",
+			"group": "Confused words",
+			"studyRules": [22, 55],
+			"kind": "pattern",
+			"pattern": "\\bit['’]s\\b(?=(?:\\s+(?:[Nouns])\\b))",
+			"flags": "gi",
+			"fix": {
+				"replace": "its"
+			},
+			"message": "Use \"its\" (belonging to it).",
+			"on": true
+		},
+		{
+			"id": "your-for-youre",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\byour\\b(?=\\s+(?:[Words after \"you're\"])\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "you're"
+			},
+			"message": "Use \"you're\" (you are).",
+			"on": true
+		},
+		{
+			"id": "youre-for-your",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\byou['’]re\\b(?=(?:\\s+(?:[Nouns])\\b))",
+			"flags": "gi",
+			"fix": {
+				"replace": "your"
+			},
+			"message": "Use \"your\" (belonging to you).",
+			"on": true
+		},
+		{
+			"id": "to-for-too",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\bto\\b(?=\\s+(?:[Words after \"too\"])\\b(?!\\s+(?:\\w+\\s+)?(?:of)\\b))",
+			"flags": "gi",
+			"fix": {
+				"replace": "too"
+			},
+			"message": "Use \"too\" (more than enough).",
+			"on": true
+		},
+		{
+			"id": "to-for-too-end",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:come|me)\\s+)to\\b(?=\\s*[?.!]\\s*$)",
+			"flags": "gi",
+			"fix": {
+				"replace": "too"
+			},
+			"message": "Use \"too\" (also).",
+			"on": true
+		},
+		{
+			"id": "to-for-two",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\bto\\b(?=\\s+(?:[Plural nouns])\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "two"
+			},
+			"message": "Use \"two\" (the number).",
+			"on": true
+		},
+		{
+			"id": "too-for-two",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\btoo\\b(?=\\s+(?:[Plural nouns])\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "two"
+			},
+			"message": "Use \"two\" (the number).",
+			"on": true
+		},
+		{
+			"id": "too-for-to",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\btoo\\b(?=\\s+(?:the|a|an|my|your|his|her|our|their|fix|go|see|make|take|get|do|be|have|come|help)\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "to"
+			},
+			"message": "Use \"to\".",
+			"on": true
+		},
+		{
+			"id": "then-for-than",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:(?:[Comparatives])\\s+|(?:more|less|fewer|rather)\\s+(?:\\w+\\s+)?))then\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "than"
+			},
+			"message": "Use \"than\" to compare.",
+			"on": true
+		},
+		{
+			"id": "than-for-then",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "(?<=,\\s+|\\band\\s+)than\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "then"
+			},
+			"message": "Use \"then\" (next).",
+			"on": true
+		},
+		{
+			"id": "effect-for-affect",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:will|would|could|can|may|might|must|should|to|not)\\s+)effect\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "affect"
+			},
+			"message": "Use \"affect\" (to change).",
+			"on": true
+		},
+		{
+			"id": "affect-for-effect",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:a|an|the|big|no|any|some|little|great|large|small|side|good|bad)\\s+)affect\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "effect"
+			},
+			"message": "Use \"effect\" (a result).",
+			"on": true
+		},
+		{
+			"id": "loose-for-lose",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:to|will|would|could|can|may|might|must|should|not|don't|didn't)\\s+)loose\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "lose"
+			},
+			"message": "Use \"lose\" (to misplace).",
+			"on": true
+		},
+		{
+			"id": "excepted-for-accepted",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\bexcepted\\b(?=\\s+(?:the|a|an|my|your|his|her|our|their|this|that)\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "accepted"
+			},
+			"message": "Use \"accepted\" (to agree to).",
+			"on": true
+		},
+		{
+			"id": "quite-for-quiet",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "\\bquite\\b(?=\\s+(?:during|in|at|now|please)\\b|\\s*[.,!?]|\\s*$)",
+			"flags": "gi",
+			"fix": {
+				"replace": "quiet"
+			},
+			"message": "Use \"quiet\" (not loud).",
+			"on": true
+		},
+		{
+			"id": "advise-for-advice",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:some|good|bad|any|my|your|his|her|our|their|the|great)\\s+)advise\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "advice"
+			},
+			"message": "Use \"advice\" (the noun).",
+			"on": true
+		},
+		{
+			"id": "lead-for-led",
+			"group": "Confused words",
+			"studyRules": [14, 55],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:he|she|it)\\s+)lead\\b(?=\\s+(?:the|a|an|my|your|his|her|our|their)\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "led"
+			},
+			"message": "Use \"led\" (the past of \"lead\").",
+			"on": true
+		},
+		{
+			"id": "past-for-passed",
+			"group": "Confused words",
+			"studyRules": [55],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:i|we|you|he|she|they)\\s+)past\\b(?=\\s+(?:the|a|an|my|your|his|her|our|their)\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "passed"
+			},
+			"message": "Use \"passed\" (the verb).",
+			"on": true
+		},
+		{
+			"id": "of-for-have",
+			"group": "Confused words",
+			"studyRules": [16],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:should|could|would|must|might|may)\\s+)of\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "have"
+			},
+			"message": "Use \"have\" after this word.",
+			"on": true
+		},
+		{
+			"id": "dont-for-doesnt",
+			"group": "Subject-verb agreement",
+			"studyRules": [3, 2],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:he|she|it)\\s+)don['’]t\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "doesn't"
+			},
+			"message": "Use \"doesn't\" after he, she or it.",
+			"on": true
+		},
+		{
+			"id": "doesnt-for-dont",
+			"group": "Subject-verb agreement",
+			"studyRules": [3, 2],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:i|we|you|they)\\s+)doesn['’]t\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "don't"
+			},
+			"message": "Use \"don't\" here.",
+			"on": true
+		},
+		{
+			"id": "be-after-he",
+			"group": "Subject-verb agreement",
+			"studyRules": [2],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:he|she|it)\\s+)(?:are|am)\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "is"
+			},
+			"message": "Use \"is\" after he, she or it.",
+			"on": true
+		},
+		{
+			"id": "be-after-we",
+			"group": "Subject-verb agreement",
+			"studyRules": [2],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:we|they|you)\\s+)(?:is|am)\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "are"
+			},
+			"message": "Use \"are\" here.",
+			"on": true
+		},
+		{
+			"id": "was-after-we",
+			"group": "Subject-verb agreement",
+			"studyRules": [2],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:we|they|you)\\s+)was\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "were"
+			},
+			"message": "Use \"were\" here.",
+			"on": true
+		},
+		{
+			"id": "be-after-i",
+			"group": "Subject-verb agreement",
+			"studyRules": [2],
+			"kind": "pattern",
+			"pattern": "(?<!\\band\\s+I\\s+)(?<=\\bI\\s+)(?:is|are)\\b",
+			"flags": "g",
+			"fix": {
+				"replace": "am"
+			},
+			"message": "Use \"am\" after I.",
+			"on": true
+		},
+		{
+			"id": "verb-after-he",
+			"group": "Subject-verb agreement",
+			"studyRules": [2],
+			"kind": "pattern",
+			"pattern": "(?<!\\b(?:do|does|did|will|would|can|could|should|may|might|must|shall|let|make|made|see|saw|hear|heard|help|watch)\\s+(?:he|she)\\s+)(?<=\\b(?:he|she)\\s+)(?:[Verbs])\\b",
+			"flags": "gi",
+			"fix": {
+				"action": "add-s"
+			},
+			"message": "Add -s after he or she.",
+			"on": true
+		},
+		{
+			"id": "verb-after-everyone",
+			"group": "Subject-verb agreement",
+			"studyRules": [4, 2],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:everyone|everybody|someone|somebody|nobody)(?:\\s+(?:in|at|on|from)\\s+\\w+\\s+\\w+)?\\s+)(?:[Verbs])\\b",
+			"flags": "gi",
+			"fix": {
+				"action": "add-s"
+			},
+			"message": "Add -s after a word like \"everyone\".",
+			"on": true
+		},
+		{
+			"id": "have-after-each",
+			"group": "Subject-verb agreement",
+			"studyRules": [4],
+			"kind": "pattern",
+			"pattern": "(?<=\\beach\\s+of\\s+(?:\\w+\\s+)?\\w+\\s+)have\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "has"
+			},
+			"message": "Use \"has\" after \"each\".",
+			"on": true
+		},
+		{
+			"id": "are-after-list-of",
+			"group": "Subject-verb agreement",
+			"studyRules": [1],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:list|group|box|bag|set|pile|team)\\s+of\\s+\\w+\\s+)are\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "is"
+			},
+			"message": "Use \"is\": the subject is singular.",
+			"on": true
+		},
+		{
+			"id": "was-after-plural",
+			"group": "Subject-verb agreement",
+			"studyRules": [2],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:the|my|your|his|her|our|their|these|those)\\s+(?:[Plural nouns])\\s+)was\\b",
+			"flags": "gi",
+			"fix": {
+				"replace": "were"
+			},
+			"message": "Use \"were\" after a plural.",
+			"on": true
+		},
+		{
+			"id": "s-after-plural",
+			"group": "Subject-verb agreement",
+			"studyRules": [2],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:the|my|your|his|her|our|their|these|those)\\s+(?:[Plural nouns except people])\\s+)(?:[Verbs with -s])\\b",
+			"flags": "gi",
+			"fix": {
+				"action": "drop-s",
+				"list": "Verbs"
+			},
+			"message": "Drop the -s after a plural.",
+			"on": true
+		},
+		{
+			"id": "there-is-plural",
+			"group": "Subject-verb agreement",
+			"studyRules": [5],
+			"kind": "pattern",
+			"pattern": "(?<=\\bthere\\s+)is\\b(?=\\s+(?:two|three|four|five|six|seven|eight|nine|ten|many|several|some\\s+\\w+s)\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "are"
+			},
+			"message": "Use \"are\" before a plural.",
+			"on": true
+		},
+		{
+			"id": "participle-after-have",
+			"group": "Verb forms",
+			"studyRules": [15, 14],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:have|has|had|i['’]ve|we['’]ve|you['’]ve|they['’]ve)\\s+(?:(?:never|already|just|ever|always|not)\\s+)?)(?:[Verbs needing a past participle])\\b",
+			"flags": "gi",
+			"fix": {
+				"action": "past-participle"
+			},
+			"message": "Use the past participle after have or has.",
+			"on": true
+		},
+		{
+			"id": "past-for-participle",
+			"group": "Verb forms",
+			"studyRules": [14, 15],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:i|we|you|he|she|they)\\s+)(?:seen|done|brung|gone|eaten|written|driven|taken|given)\\b",
+			"flags": "gi",
+			"fix": {
+				"action": "past-form"
+			},
+			"message": "Use the past form here.",
+			"on": true
+		},
+		{
+			"id": "past-after-time",
+			"group": "Verb forms",
+			"studyRules": [14, 17],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:yesterday|last\\s+(?:night|week|month|year))\\s*,?\\s+(?:i|we|you|he|she|they)\\s+)(?:[Verbs needing a past form])\\b",
+			"flags": "gi",
+			"fix": {
+				"action": "past-form"
+			},
+			"message": "Use the past form: this already happened.",
+			"on": true
+		},
+		{
+			"id": "a-or-an",
+			"group": "a/an",
+			"studyRules": [29],
+			"kind": "pattern",
+			"pattern": "\\b(an?)(?=\\s+([A-Za-z][a-z]*)\\b)",
+			"flags": "gi",
+			"fix": {
+				"action": "a-or-an"
+			},
+			"message": "Use \"an\" before a vowel sound, and \"a\" before a consonant sound.",
+			"on": true
+		},
+		{
+			"id": "her-as-subject",
+			"group": "Pronouns",
+			"studyRules": [20],
+			"kind": "pattern",
+			"pattern": "(?<=^\\s*)her\\b(?=\\s+and\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "she"
+			},
+			"message": "Use \"she\" as the subject.",
+			"on": true
+		},
+		{
+			"id": "him-as-subject",
+			"group": "Pronouns",
+			"studyRules": [20],
+			"kind": "pattern",
+			"pattern": "(?<=^\\s*)him\\b(?=\\s+and\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "he"
+			},
+			"message": "Use \"he\" as the subject.",
+			"on": true
+		},
+		{
+			"id": "us-as-subject",
+			"group": "Pronouns",
+			"studyRules": [20],
+			"kind": "pattern",
+			"pattern": "(?<=^\\s*)us\\b(?=\\s+\\w+s\\s+\\w+)",
+			"flags": "gi",
+			"fix": {
+				"replace": "we"
+			},
+			"message": "Use \"we\" as the subject.",
+			"on": true
+		},
+		{
+			"id": "whom-as-subject",
+			"group": "Pronouns",
+			"studyRules": [21],
+			"kind": "pattern",
+			"pattern": "\\bwhom\\b(?=\\s+(?:is|was|are|were|will|has|have|can)\\b)",
+			"flags": "gi",
+			"fix": {
+				"replace": "who"
+			},
+			"message": "Use \"who\" as the subject.",
+			"on": true
+		},
+		{
+			"id": "i-after-preposition",
+			"group": "Pronouns",
+			"studyRules": [20],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:between|for|to|with|from|of|at|by|about)\\s+(?:\\w+\\s+){0,2}and\\s+)I\\b(?=\\s*[.,!?;:]|\\s*$)",
+			"flags": "gi",
+			"fix": {
+				"text": "me"
+			},
+			"message": "Use \"me\" after a preposition or verb.",
+			"on": true
+		},
+		{
+			"id": "i-after-verb",
+			"group": "Pronouns",
+			"studyRules": [20],
+			"kind": "pattern",
+			"pattern": "(?<=\\b(?:[Verbs that take \"me\"])\\s+\\w+\\s+and\\s+)I\\b",
+			"flags": "gi",
+			"fix": {
+				"text": "me"
+			},
+			"message": "Use \"me\" after a preposition or verb.",
+			"on": true
+		},
+		{
+			"id": "sentence-start",
+			"group": "Capitalization",
+			"studyRules": [90],
+			"kind": "pattern",
+			"pattern": "^\\s*[a-z]",
+			"flags": "g",
+			"fix": {
+				"action": "uppercase"
+			},
+			"message": "Start a sentence with a capital letter.",
+			"on": true
+		},
+		{
+			"id": "capital-i",
+			"group": "Capitalization",
+			"studyRules": [91],
+			"kind": "pattern",
+			"pattern": "\\bi\\b(?!['’]s)(?=['’]|\\s|[.,!?;:]|$)",
+			"flags": "g",
+			"fix": {
+				"replace": "I"
+			},
+			"message": "Write \"I\" as a capital.",
+			"on": true
+		},
+		{
+			"id": "proper-noun",
+			"group": "Capitalization",
+			"studyRules": [92, 93],
+			"kind": "pattern",
+			"pattern": "\\b(?:[Months]|[Days]|[Languages]|[Places])\\b",
+			"flags": "g",
+			"fix": {
+				"action": "capital-first"
+			},
+			"message": "Names of days, months, languages and places take a capital.",
+			"on": true
+		},
+		{
+			"id": "double-comma",
+			"group": "Punctuation",
+			"studyRules": [],
+			"kind": "pattern",
+			"pattern": ",,+",
+			"flags": "g",
+			"fix": {
+				"replace": ","
+			},
+			"message": "One comma is enough.",
+			"on": true
+		},
+		{
+			"id": "double-period",
+			"group": "Punctuation",
+			"studyRules": [60],
+			"kind": "pattern",
+			"pattern": "(?<!\\.)\\.\\.(?!\\.)",
+			"flags": "g",
+			"fix": {
+				"text": "."
+			},
+			"message": "One period is enough.",
+			"on": true
+		},
+		{
+			"id": "question-mark",
+			"group": "Punctuation",
+			"studyRules": [58],
+			"kind": "pattern",
+			"pattern": "(?<=^\\s*(?:(?:can|could|will|would|should|is|are|was|were|did|does|has|have)\\s+(?:i|you|he|she|it|we|they|the|this|that|there)\\b|do\\s+(?:i|you|we|they)\\b|(?:where|what|when|why|who|how)\\s+(?:is|are|was|were|do|does|did|can|will)\\b)[^.?!]*)\\.\\s*$",
+			"flags": "gi",
+			"fix": {
+				"text": "?"
+			},
+			"message": "A question ends in a question mark.",
+			"on": true
+		},
+		{
+			"id": "subject-verb-number",
+			"group": "Subject-verb agreement",
+			"studyRules": [2, 1],
+			"kind": "word",
+			"check": "subject-verb-number",
+			"message": "The verb doesn't agree with its subject.",
+			"on": true
+		},
+		{
+			"id": "bare-participle",
+			"group": "Verb forms",
+			"studyRules": [15, 14],
+			"kind": "word",
+			"check": "bare-participle",
+			"message": "This form needs a helping verb (has, have or had); without one, use the past form.",
+			"on": true
+		},
+		{
+			"id": "reflexive-agreement",
+			"group": "Pronouns",
+			"studyRules": [24],
+			"kind": "word",
+			"check": "reflexive-agreement",
+			"message": "The reflexive pronoun should match the subject.",
+			"on": true
+		},
+		{
+			"id": "determiner-noun-number",
+			"group": "Determiner-noun agreement",
+			"studyRules": [34],
+			"kind": "word",
+			"check": "determiner-noun-number",
+			"message": "The determiner and its noun should both be singular or both plural.",
+			"on": true
+		}
+	]
+}

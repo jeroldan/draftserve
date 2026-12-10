@@ -1,0 +1,12 @@
+{
+	"name": "draftserve-extension",
+	"private": true,
+	"version": "0.17.6",
+	"license": "Apache-2.0",
+	"scripts": {
+		"build:firefox": "pnpm --filter plugin exec sh -c 'TARGET_BROWSER=firefox vite build -l warn'",
+		"build:chrome": "pnpm --filter plugin exec sh -c 'TARGET_BROWSER=chrome vite build -l warn'",
+		"sign:firefox": "sh scripts/sign-firefox.sh",
+		"release": "node scripts/release-browsers.mjs"
+	}
+}

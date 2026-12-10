@@ -1,0 +1,32 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_grammarengine_free: (a: number, b: number) => void;
+export const analyze: (a: number, b: number) => [number, number];
+export const analyzeTokens: (a: number, b: number) => [number, number];
+export const builtInRules: () => [number, number];
+export const certifiedServers: () => [number, number];
+export const checkRules: (a: number, b: number) => [number, number];
+export const correct: (a: number, b: number, c: number, d: number) => [number, number];
+export const grammarengine_check: (a: number, b: number, c: number) => [number, number];
+export const grammarengine_checkRule: (a: number, b: number, c: number, d: number, e: number) => [number, number];
+export const grammarengine_describeRules: (a: number) => [number, number];
+export const grammarengine_new: (a: number, b: number, c: number, d: number, e: number) => [number, number, number];
+export const grammarengine_ruleIds: (a: number) => [number, number];
+export const matchesSignature: (a: number, b: number, c: number, d: number) => [number, number];
+export const modelFacts: (a: number, b: number, c: number, d: number) => [number, number];
+export const modelId: (a: number, b: number) => [number, number];
+export const nounPhrases: (a: number, b: number) => [number, number];
+export const openingOf: (a: number, b: number) => [number, number];
+export const serverCertified: (a: number, b: number) => [number, number];
+export const tag: (a: number, b: number) => [number, number];
+export const testedTypes: () => [number, number];
+export const tokenize: (a: number, b: number) => [number, number];
+export const version: () => [number, number];
+export const wordSets: () => [number, number];
+export const __wbindgen_externrefs: WebAssembly.Table;
+export const __wbindgen_malloc: (a: number, b: number) => number;
+export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_free: (a: number, b: number, c: number) => void;
+export const __externref_table_dealloc: (a: number) => void;
+export const __wbindgen_start: () => void;

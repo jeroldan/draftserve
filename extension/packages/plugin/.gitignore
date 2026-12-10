@@ -1,0 +1,8 @@
+# Draft§erve extension: what the build and the tests make, never committed.
+/node_modules/
+/build/
+/build-chrome/
+/test-results/
+/playwright-report/
+*.log
+.env*.local

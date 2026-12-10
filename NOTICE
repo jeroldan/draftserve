@@ -1,0 +1,12 @@
+Draft§erve browser extension
+Copyright 2026 Atømiq
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The Grammar Checker engine is included as a built WebAssembly file
+(extension/packages/engine-wasm/). Its source code is not part of this project.
+
+This product includes the Moby Part-of-Speech II word list by Grady Ward
+(extension/packages/grammar/rules/moby-words.txt). It is public domain material,
+by grant from the author, January 2001. Credit requested by the author.
+Source: https://www.gutenberg.org/files/3203/files/mobypos.txt

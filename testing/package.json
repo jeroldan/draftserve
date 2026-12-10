@@ -1,0 +1,21 @@
+{
+	"name": "draftserve-testing",
+	"private": true,
+	"type": "module",
+	"description": "Draft§erve's unit tests of the extension's own code (Vitest).",
+	"scripts": {
+		"test:unit": "vitest run"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.60.0",
+		"@types/chrome": "^0.3.6",
+		"@types/node": "^26.6.5",
+		"@vitest/coverage-v8": "^4.1.12",
+		"http-server": "^14.1.1",
+		"playwright": "1.60.0",
+		"playwright-webextext": "^0.0.5",
+		"tslib": "^2.8.1",
+		"typescript": "^7.0.2",
+		"vitest": "^4.1.12"
+	}
+}

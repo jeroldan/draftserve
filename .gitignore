@@ -1,0 +1,29 @@
+# Draft§erve browser extension: files that are never committed.
+
+# Dependencies
+node_modules/
+
+# Build output
+extension/packages/*/build/
+extension/packages/*/build-chrome/
+extension/packages/*/dist/
+*.tsbuildinfo
+*.zip
+*.crx
+*.xpi
+
+# Signed release copies (made by extension/scripts/release-browsers.mjs)
+signed/
+
+# Test output
+testing/coverage/
+test-results/
+playwright-report/
+
+# Local settings and editors
+.claude/
+.vscode/
+.env
+.env*.local
+*.log
+__pycache__/
